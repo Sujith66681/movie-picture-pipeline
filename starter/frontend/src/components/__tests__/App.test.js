@@ -11,7 +11,7 @@ jest.mock('axios', () => ({
           description: 'Test description',
         },
       },
-    }),
+    })
   ),
 }));
 
