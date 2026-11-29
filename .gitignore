@@ -1,4 +1,6 @@
 # Terraform local files
 setup/terraform/.terraform/
+setup/terraform/terraform.tfstate
+setup/terraform/terraform.tfstate.*
 setup/terraform/terraform.tfstate.backup
 setup/terraform/terraform.tfstate.backup.*
