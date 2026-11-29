@@ -2,13 +2,16 @@ import { render, screen } from '@testing-library/react';
 import React from 'react';
 
 jest.mock('axios', () => ({
-  get: jest.fn(() =>
-    Promise.resolve({
-      data: {
-        movies: [],
-      },
-    })
-  ),
+  __esModule: true,
+  default: {
+    get: jest.fn(() =>
+      Promise.resolve({
+        data: {
+          movies: [],
+        },
+      }),
+    ),
+  },
 }));
 
 import App from '../../App';
