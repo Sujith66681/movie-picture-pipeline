@@ -6,10 +6,6 @@ jest.mock('axios', () => ({
     Promise.resolve({
       data: {
         movies: [],
-        movie: {
-          title: 'Test Movie',
-          description: 'Test description',
-        },
       },
     })
   ),
