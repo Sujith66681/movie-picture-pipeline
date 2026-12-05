@@ -87,7 +87,7 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-              - name: Verify Movie API URL secret
+      - name: Verify Movie API URL secret
         env:
           MOVIE_API_URL: ${{ secrets.MOVIE_API_URL }}
         run: |
