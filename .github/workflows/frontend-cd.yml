@@ -9,7 +9,7 @@ on:
       - '.github/workflows/frontend-cd.yml'
   workflow_dispatch:
 
-  
+
 env:
   AWS_REGION: ${{ secrets.AWS_REGION }}
   ECR_REPOSITORY: ${{ secrets.FRONTEND_ECR_REPOSITORY }}
@@ -119,8 +119,12 @@ jobs:
 
       - name: Install Kustomize
         run: |
-          curl -sS https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh | bash
-          sudo mv kustomize /usr/local/bin/
+          KUSTOMIZE_VERSION=v5.6.0
+          curl -sSLo /tmp/kustomize.tar.gz \
+            https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/${KUSTOMIZE_VERSION}/kustomize_${KUSTOMIZE_VERSION}_linux_amd64.tar.gz
+          tar -xzf /tmp/kustomize.tar.gz -C /tmp
+          sudo install /tmp/kustomize /usr/local/bin/kustomize
+          kustomize version
 
       - name: Deploy Frontend
         run: |
