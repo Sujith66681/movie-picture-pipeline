@@ -1,13 +1,15 @@
 name: Frontend CD
 
 on:
-  # push:
-  #   branches:
-  #     - main
-  #   paths:
-  #     - 'starter/frontend/**'
+  push:
+    branches:
+      - main
+    paths:
+      - 'starter/frontend/**'
+      - '.github/workflows/frontend-cd.yml'
   workflow_dispatch:
 
+  
 env:
   AWS_REGION: ${{ secrets.AWS_REGION }}
   ECR_REPOSITORY: ${{ secrets.FRONTEND_ECR_REPOSITORY }}
